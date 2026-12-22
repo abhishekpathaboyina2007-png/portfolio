@@ -8,6 +8,14 @@ interface EditorialImageProps {
   priority?: boolean;
 }
 
+function resolveImageSrc(src: string): string {
+  if (src.startsWith('/src/assets/')) {
+    const base = import.meta.env.BASE_URL || '/';
+    return `${base}${src.replace(/^\//, '')}`;
+  }
+  return src;
+}
+
 export function EditorialImage({
   src,
   alt,
@@ -16,8 +24,9 @@ export function EditorialImage({
   priority = false,
 }: EditorialImageProps) {
   const [hasError, setHasError] = useState(false);
+  const resolvedSrc = resolveImageSrc(src);
 
-  if (!src || hasError) {
+  if (!resolvedSrc || hasError) {
     return (
       <div
         role="img"
@@ -45,7 +54,7 @@ export function EditorialImage({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       loading={priority ? 'eager' : 'lazy'}

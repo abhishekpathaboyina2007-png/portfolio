@@ -2,9 +2,25 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type AppRoute = '/' | '/owner';
 
+const BASE_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
+function stripBase(pathname: string): string {
+  if (!BASE_PREFIX) return pathname || '/';
+  if (pathname === BASE_PREFIX) return '/';
+  if (pathname.startsWith(`${BASE_PREFIX}/`)) {
+    return pathname.slice(BASE_PREFIX.length) || '/';
+  }
+  return pathname || '/';
+}
+
+function withBase(route: AppRoute): string {
+  if (!BASE_PREFIX) return route;
+  return route === '/' ? `${BASE_PREFIX}/` : `${BASE_PREFIX}${route}`;
+}
+
 function resolveRoute(pathname: string): AppRoute {
-  const normalized = pathname.replace(/\/+$/, '') || '/';
-  if (normalized === '/owner' || normalized.startsWith('/owner/')) {
+  const relative = stripBase(pathname).replace(/\/+$/, '') || '/';
+  if (relative === '/owner' || relative.startsWith('/owner/')) {
     return '/owner';
   }
   return '/';
@@ -24,8 +40,9 @@ export function useRoute() {
   }, []);
 
   const navigate = useCallback((target: AppRoute) => {
-    if (window.location.pathname !== target) {
-      window.history.pushState({}, '', target);
+    const nextPath = withBase(target);
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
     }
     setRoute(target);
     window.scrollTo({ top: 0, behavior: 'auto' });

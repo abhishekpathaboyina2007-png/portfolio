@@ -5,11 +5,16 @@ export const INTRO_SESSION_KEY = 'pa_intro_seen_v1';
 export const OWNER_CRED_KEY = 'pa_owner_cred_v1';
 export const OWNER_SESSION_KEY = 'pa_owner_session_v1';
 
+export function assetUrl(relativePath: string): string {
+  const base = import.meta.env.BASE_URL || '/';
+  return `${base}${relativePath.replace(/^\//, '')}`;
+}
+
 // Generated abstract editorial art assets (strictly non-portrait)
 export const EDITORIAL_ASSETS = {
-  heroSculpture: '/src/assets/images/pro_white_sculpture_1797947750083.jpg',
-  aboutForm: '/src/assets/images/pro_white_planes_1797947751299.jpg',
-  processStudy: '/src/assets/images/pro_white_glass_1797947749987.jpg',
+  heroSculpture: assetUrl('src/assets/images/pro_white_sculpture_1797947750083.jpg'),
+  aboutForm: assetUrl('src/assets/images/pro_white_planes_1797947751299.jpg'),
+  processStudy: assetUrl('src/assets/images/pro_white_glass_1797947749987.jpg'),
 };
 
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
