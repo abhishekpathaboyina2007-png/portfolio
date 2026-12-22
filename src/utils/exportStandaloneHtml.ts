@@ -15,14 +15,12 @@ function escapeJsonForScript(obj: unknown): string {
 }
 
 /**
- * Exports the entire portfolio as a single pure HTML file (HTML + CSS + Vanilla JS)
- * with zero build step, dark/white mode, all 8 themes, and hidden owner commands.
+ * Exports the entire portfolio as a single pure white-mode HTML file (HTML + CSS + Vanilla JS)
+ * with zero build step, all 6 professional light themes, and hidden owner triggers.
  */
 export function downloadStandaloneHtml(data: PortfolioData): void {
   const preset = getThemePreset(data.settings.themePreset);
-  const darkTokens = preset.dark;
-  const lightTokens = preset.light;
-  const initialMode = data.settings.colorMode || 'dark';
+  const t = preset.tokens;
   const payload = escapeJsonForScript({
     ...data,
     // Keep personal messages private in exported public HTML
@@ -31,7 +29,7 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
   });
 
   const html = `<!doctype html>
-<html lang="en" data-mode="${escapeHtml(initialMode)}">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,42 +37,28 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
   <meta name="description" content="${escapeHtml(data.settings.heroHeadline)}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root, [data-mode="dark"] {
-      --bg: ${darkTokens.bg};
-      --bg-alt: ${darkTokens.bgAlt};
-      --surface: ${darkTokens.surface};
-      --surface-elevated: ${darkTokens.surfaceElevated};
-      --footer-bg: ${darkTokens.footerBg};
-      --text: ${darkTokens.textPrimary};
-      --muted: ${darkTokens.textSecondary};
-      --border: ${darkTokens.borderSubtle};
-      --border-strong: ${darkTokens.borderStrong};
-      --nav-bg: ${darkTokens.navBg};
-      --accent: ${data.settings.accentColor || darkTokens.accent};
-      --accent-text: ${darkTokens.accentText};
-      --font-display: 'Bodoni Moda', Georgia, serif;
+    :root {
+      --bg: ${t.bg};
+      --bg-alt: ${t.bgAlt};
+      --surface: ${t.surface};
+      --surface-elevated: ${t.surfaceElevated};
+      --footer-bg: ${t.footerBg};
+      --text: ${t.textPrimary};
+      --muted: ${t.textSecondary};
+      --border: ${t.borderSubtle};
+      --border-strong: ${t.borderStrong};
+      --nav-bg: ${t.navBg};
+      --accent: ${data.settings.accentColor || t.accent};
+      --accent-text: ${t.accentText};
+      --font-display: 'Playfair Display', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
       --font-mono: 'IBM Plex Mono', monospace;
     }
-    [data-mode="light"] {
-      --bg: ${lightTokens.bg};
-      --bg-alt: ${lightTokens.bgAlt};
-      --surface: ${lightTokens.surface};
-      --surface-elevated: ${lightTokens.surfaceElevated};
-      --footer-bg: ${lightTokens.footerBg};
-      --text: ${lightTokens.textPrimary};
-      --muted: ${lightTokens.textSecondary};
-      --border: ${lightTokens.borderSubtle};
-      --border-strong: ${lightTokens.borderStrong};
-      --nav-bg: ${lightTokens.navBg};
-      --accent: ${lightTokens.accent};
-      --accent-text: ${lightTokens.accentText};
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: clip; transition: background .25s ease, color .25s ease; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: clip; }
     a { color: inherit; text-decoration: none; }
     button, input, textarea, select { font: inherit; color: inherit; }
     .container { max-width: 1380px; margin: 0 auto; padding: 0 24px; }
@@ -82,76 +66,77 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
     .font-display { font-family: var(--font-display); }
     .font-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
     .accent { color: var(--accent); }
-    .btn-accent { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; background: var(--accent); color: var(--accent-text); border: none; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity .2s ease; }
+    .btn-accent { display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; background: var(--accent); color: var(--accent-text); border: none; font-size: 13px; font-weight: 500; cursor: pointer; transition: opacity .2s ease; }
     .btn-accent:hover { opacity: .9; }
     .btn-outline { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; background: transparent; color: var(--text); border: 1px solid var(--border-strong); font-size: 12px; cursor: pointer; }
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
     header { position: fixed; inset: 0 0 auto 0; z-index: 40; height: 72px; display: flex; align-items: center; background: var(--nav-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
     .nav-inner { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { font-family: var(--font-display); font-size: 24px; background: none; border: none; cursor: pointer; white-space: nowrap; }
+    .brand { font-family: var(--font-display); font-size: 24px; font-weight: 500; background: none; border: none; cursor: pointer; white-space: nowrap; }
     .nav-links { display: none; gap: 28px; font-size: 13px; color: var(--muted); }
     @media (min-width: 768px) { .nav-links { display: flex; } }
     .nav-links a:hover { color: var(--text); }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-    section { padding: 100px 0; border-top: 1px solid var(--border); }
+    section { padding: 104px 0; border-top: 1px solid var(--border); }
     .hero { min-height: 100svh; border-top: none; display: flex; flex-direction: column; justify-content: center; padding-top: 112px; }
-    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: stretch; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: stretch; }
     @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.7fr 1fr; } }
-    .hero h1 { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 7rem); line-height: 0.94; letter-spacing: -0.025em; font-weight: 400; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 6.8rem); line-height: 0.98; letter-spacing: -0.025em; font-weight: 500; }
     .hero h1 .italic { font-style: italic; color: var(--accent); display: block; margin-top: 4px; }
-    .kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; color: var(--accent); margin-bottom: 20px; display: block; }
-    .hero-frame { background: var(--surface); border: 1px solid var(--border); min-height: 320px; display: flex; align-items: flex-end; justify-content: space-between; padding: 28px; overflow: hidden; position: relative; }
+    .kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 22px; display: block; }
+    .hero-frame { background: var(--bg-alt); border: 1px solid var(--border); min-height: 340px; display: flex; align-items: flex-end; justify-content: space-between; padding: 28px; overflow: hidden; position: relative; }
     .hero-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 48px; }
     @media (min-width: 960px) { .grid-2 { grid-template-columns: 1.2fr 1fr; } }
-    .section-title { font-family: var(--font-display); font-size: clamp(2.1rem, 4.6vw, 4.2rem); line-height: 1; font-weight: 400; }
-    .lead { font-size: 20px; line-height: 1.5; margin-top: 28px; max-width: 48ch; }
+    .section-title { font-family: var(--font-display); font-size: clamp(2.1rem, 4.6vw, 4.2rem); line-height: 1.03; font-weight: 500; letter-spacing: -0.02em; }
+    .lead { font-size: 20px; line-height: 1.5; margin-top: 28px; max-width: 48ch; font-weight: 500; }
     .prose { color: var(--muted); font-size: 15px; line-height: 1.75; margin-top: 18px; max-width: 60ch; }
-    .quote { margin-top: 36px; padding: 28px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-family: var(--font-display); font-style: italic; font-size: 22px; }
+    .quote { margin-top: 36px; padding-left: 24px; border-left: 2px solid var(--accent); font-family: var(--font-display); font-style: italic; font-size: 24px; line-height: 1.35; }
     .list { border-top: 1px solid var(--border); margin-top: 18px; }
     .list-row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
     .alt-bg { background: var(--bg-alt); }
     .projects-grid { display: grid; grid-template-columns: 1fr; gap: 36px; margin-top: 48px; }
     @media (min-width: 768px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
-    .project-card { border-bottom: 1px solid var(--border); padding-bottom: 20px; }
-    .project-media { aspect-ratio: 4/3; background: var(--surface); border: 1px solid var(--border); overflow: hidden; display: flex; align-items: flex-end; padding: 20px; margin-bottom: 18px; }
+    .project-card { background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+    .project-media { aspect-ratio: 4/3; background: var(--bg-alt); border-bottom: 1px solid var(--border); overflow: hidden; display: flex; align-items: flex-end; padding: 20px; }
     .project-media img { width: 100%; height: 100%; object-fit: cover; margin: -20px; }
+    .project-body { padding: 24px; }
     .empty-box { margin-top: 44px; padding: 64px 36px; background: var(--surface); border: 1px solid var(--border); }
-    .process-grid { display: grid; grid-template-columns: 1fr; border: 1px solid var(--border); margin-top: 44px; }
+    .process-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 44px; }
     @media (min-width: 768px) { .process-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .process-grid { grid-template-columns: repeat(4, 1fr); } }
-    .process-cell { padding: 32px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; }
-    .process-num { font-family: var(--font-display); font-size: 52px; color: var(--accent); line-height: 1; }
-    .form-box { background: var(--surface); border: 1px solid var(--border); padding: 32px; display: grid; gap: 20px; }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .process-cell { padding: 32px; background: var(--surface); border: 1px solid var(--border); min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; }
+    .process-num { font-family: var(--font-display); font-style: italic; font-size: 40px; color: var(--accent); line-height: 1; }
+    .form-box { background: var(--surface); border: 1px solid var(--border); padding: 36px; display: grid; gap: 22px; }
+    .field label { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
     .field input, .field textarea, .field select { width: 100%; background: var(--bg); border: 1px solid var(--border-strong); padding: 12px 14px; font-size: 14px; }
-    footer { background: var(--footer-bg); border-top: 1px solid var(--border); padding: 56px 0 36px; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
+    footer { background: var(--footer-bg); border-top: 1px solid var(--border); padding: 60px 0 36px; }
     .footer-bottom { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
     /* Hidden owner drawer */
-    #owner-modal { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.82); display: none; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
+    #owner-modal { position: fixed; inset: 0; z-index: 100; background: rgba(17,19,24,.45); display: none; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
     #owner-modal.open { display: flex; }
     .owner-panel { width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border-strong); padding: 32px; display: grid; gap: 18px; }
-    .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-    .theme-btn { padding: 10px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; text-align: left; font-size: 12px; }
+    .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+    .theme-btn { padding: 12px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; text-align: left; font-size: 12px; }
     .theme-btn.active { border-color: var(--accent); }
-    .swatch { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: middle; }
+    .swatch { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: middle; }
     .hidden-trigger { cursor: default; user-select: none; }
-    #intro { position: fixed; inset: 0; z-index: 90; background: #080808; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; padding: 40px; transition: opacity .6s ease; }
+    #intro { position: fixed; inset: 0; z-index: 90; background: #FFFFFF; color: #111318; display: flex; flex-direction: column; justify-content: space-between; padding: 48px; transition: opacity .55s ease; }
     #intro.done { opacity: 0; pointer-events: none; }
   </style>
 </head>
 <body>
   <div id="intro">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <span class="font-mono" style="font-size:11px;letter-spacing:.16em;color:#A0A0A0;">INITIALIZING PORTFOLIO</span>
-      <button class="btn-outline" style="color:#fff;border-color:rgba(255,255,255,.3);" id="skip-intro">Skip Intro</button>
+      <span class="font-mono" style="font-size:11px;letter-spacing:.16em;color:#525A6B;">PORTFOLIO EDITION</span>
+      <button class="btn-outline" id="skip-intro">Skip Intro</button>
     </div>
     <div>
-      <p class="font-display" style="font-size:clamp(2.5rem,8vw,6.8rem);line-height:.95;" id="intro-name"></p>
-      <p class="font-mono" style="margin-top:20px;font-size:12px;letter-spacing:.18em;color:var(--accent);" id="intro-role"></p>
+      <p class="font-display" style="font-size:clamp(2.5rem,7.5vw,6.2rem);line-height:.98;font-weight:500;" id="intro-name"></p>
+      <p class="font-mono" style="margin-top:20px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);" id="intro-role"></p>
     </div>
-    <div style="height:1px;background:rgba(255,255,255,.15);overflow:hidden;">
-      <div id="intro-bar" style="height:100%;width:0;background:var(--accent);transition:width 2.4s cubic-bezier(.16,1,.3,1);"></div>
+    <div style="height:1px;background:#E4E7EE;overflow:hidden;">
+      <div id="intro-bar" style="height:100%;width:0;background:var(--accent);transition:width 2.2s cubic-bezier(.16,1,.3,1);"></div>
     </div>
   </div>
 
@@ -164,10 +149,7 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
         <a href="#projects">Projects</a>
         <a href="#process">Process</a>
       </nav>
-      <div class="nav-actions">
-        <button class="btn-outline" id="mode-toggle" aria-label="Toggle dark and white mode">White Mode</button>
-        <a href="#contact" class="btn-accent" style="padding:9px 18px;font-size:12px;">Contact</a>
-      </div>
+      <a href="#contact" class="btn-accent" style="padding:9px 18px;font-size:12px;">Contact</a>
     </div>
   </header>
 
@@ -179,10 +161,10 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
           <div style="display:flex;flex-direction:column;justify-content:space-between;gap:32px;">
             <div>
               <h1><span id="hero-line-1"></span><span class="italic" id="hero-line-2"></span></h1>
-              <p style="font-size:22px;margin-top:28px;max-width:44ch;" id="hero-headline"></p>
+              <p style="font-size:21px;font-weight:500;margin-top:28px;max-width:44ch;" id="hero-headline"></p>
               <p class="prose" id="hero-intro"></p>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;">
+            <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;">
               <a href="#projects" class="btn-accent" id="hero-cta"></a>
               <a href="#contact" style="font-size:13px;border-bottom:1px solid var(--accent);padding-bottom:3px;">Start a Conversation</a>
             </div>
@@ -202,13 +184,13 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
           <blockquote class="quote" id="about-philosophy"></blockquote>
         </div>
         <div>
-          <p style="font-size:12px;color:var(--muted);letter-spacing:.12em;">Core Interests &amp; Focus</p>
+          <p class="font-mono" style="font-size:11px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;">Core Interests &amp; Focus</p>
           <div class="list" id="about-interests"></div>
         </div>
       </div>
     </section>
 
-    <section id="skills" class="alt-bg">
+    <section id="skills">
       <div class="container">
         <span class="kicker">03 — Skills &amp; Disciplines</span>
         <h2 class="section-title">Where Technical Craft Meets Visual Curiosity</h2>
@@ -216,7 +198,7 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
       </div>
     </section>
 
-    <section id="projects">
+    <section id="projects" class="alt-bg">
       <div class="container">
         <span class="kicker">04 — Selected Work</span>
         <h2 class="section-title">Projects &amp; Experiments</h2>
@@ -224,20 +206,20 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
       </div>
     </section>
 
-    <section id="process" class="alt-bg">
+    <section id="process">
       <div class="container">
         <span class="kicker">05 — Creative Process</span>
         <h2 class="section-title">How Ideas Become Digital Form</h2>
         <div class="process-grid">
-          <div class="process-cell"><span class="process-num">01</span><div><h3>DISCOVER</h3><p class="prose" style="margin-top:8px;">Listen closely to the problem and define what genuinely deserves to be built.</p></div></div>
-          <div class="process-cell"><span class="process-num">02</span><div><h3>EXPERIMENT</h3><p class="prose" style="margin-top:8px;">Prototype quickly across algorithms, interaction patterns, and visual rhythms.</p></div></div>
-          <div class="process-cell"><span class="process-num">03</span><div><h3>CREATE</h3><p class="prose" style="margin-top:8px;">Shape concepts into clean software architecture and expressive interfaces.</p></div></div>
-          <div class="process-cell"><span class="process-num">04</span><div><h3>REFINE</h3><p class="prose" style="margin-top:8px;">Polish contrast, responsiveness, motion, and edge cases until effortless.</p></div></div>
+          <div class="process-cell"><span class="process-num">01</span><div><h3 class="font-display" style="font-size:22px;">Discover</h3><p class="prose" style="margin-top:8px;">Listen closely to the problem and define what genuinely deserves to be built.</p></div></div>
+          <div class="process-cell"><span class="process-num">02</span><div><h3 class="font-display" style="font-size:22px;">Experiment</h3><p class="prose" style="margin-top:8px;">Prototype quickly across algorithms, interaction patterns, and visual rhythms.</p></div></div>
+          <div class="process-cell"><span class="process-num">03</span><div><h3 class="font-display" style="font-size:22px;">Create</h3><p class="prose" style="margin-top:8px;">Shape concepts into clean software architecture and expressive interfaces.</p></div></div>
+          <div class="process-cell"><span class="process-num">04</span><div><h3 class="font-display" style="font-size:22px;">Refine</h3><p class="prose" style="margin-top:8px;">Polish contrast, responsiveness, motion, and edge cases until effortless.</p></div></div>
         </div>
       </div>
     </section>
 
-    <section id="contact">
+    <section id="contact" class="alt-bg">
       <div class="container grid-2">
         <div>
           <span class="kicker">06 — Contact</span>
@@ -259,8 +241,8 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
 
   <footer>
     <div class="container">
-      <h2 class="font-display" style="font-size:clamp(2rem,4vw,3.5rem);" id="footer-name"></h2>
-      <p style="font-size:12px;letter-spacing:.14em;color:var(--accent);margin-top:8px;" id="footer-title"></p>
+      <h2 class="font-display" style="font-size:clamp(2rem,4vw,3.4rem);font-weight:500;" id="footer-name"></h2>
+      <p class="font-mono" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-top:8px;" id="footer-title"></p>
       <div class="footer-bottom">
         <p class="hidden-trigger" id="footer-copy"></p>
         <p id="footer-tagline"></p>
@@ -272,18 +254,11 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
   <div id="owner-modal" role="dialog" aria-modal="true" aria-label="Hidden Owner Studio">
     <div class="owner-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:14px;">
-        <h2 class="font-display" style="font-size:28px;">Owner Studio</h2>
+        <h2 class="font-display" style="font-size:28px;font-weight:500;">Owner Studio</h2>
         <button type="button" class="btn-outline" id="owner-close">Close</button>
       </div>
       <div class="field">
-        <label>Color Mode</label>
-        <div style="display:flex;gap:10px;">
-          <button type="button" class="btn-outline" id="owner-dark">Dark Mode</button>
-          <button type="button" class="btn-outline" id="owner-light">White Mode</button>
-        </div>
-      </div>
-      <div class="field">
-        <label>Theme Palette</label>
+        <label>Professional Light Theme</label>
         <div class="theme-grid" id="owner-themes"></div>
       </div>
       <div class="field"><label>Headline</label><input id="o-headline" /></div>
@@ -299,18 +274,16 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
 
   <script>
     const THEMES = {
-      vermilion: { name: 'Obsidian & Vermilion', dark: ['#080808','#FF421A','#FFFFFF'], light: ['#FAF9F7','#D93210','#111111'] },
-      emerald:   { name: 'Emerald Studio',       dark: ['#060A08','#10B981','#F4F9F6'], light: ['#F7FAF8','#047857','#0E1A14'] },
-      cobalt:    { name: 'Cobalt Monograph',     dark: ['#06080E','#3B82F6','#F5F7FC'], light: ['#F7F9FC','#1D4ED8','#0F172A'] },
-      amber:     { name: 'Royal Amber',          dark: ['#0A0805','#F59E0B','#FAF7F0'], light: ['#FBF9F4','#B45309','#1C160C'] },
-      crimson:   { name: 'Crimson Editorial',    dark: ['#090607','#E11D48','#FCF5F7'], light: ['#FCF8F9','#BE123C','#1D0F14'] },
-      violet:    { name: 'Violet Noir',          dark: ['#08060D','#8B5CF6','#F7F5FC'], light: ['#F9F8FC','#6D28D9','#171126'] },
-      silver:    { name: 'Monochrome Silver',    dark: ['#090909','#E5E5E5','#FFFFFF'], light: ['#FFFFFF','#18181B','#09090B'] },
-      teal:      { name: 'Teal Architect',       dark: ['#060A0B','#14B8A6','#F3F9FA'], light: ['#F7FAFA','#0F766E','#0D1C1E'] }
+      cobalt:   { name: 'Executive Cobalt',  bg: '#FFFFFF', bgAlt: '#F6F7FA', accent: '#1B4DFF', text: '#111318' },
+      charcoal: { name: 'Swiss Monochrome',  bg: '#FFFFFF', bgAlt: '#F5F5F5', accent: '#18181B', text: '#0A0A0B' },
+      forest:   { name: 'Botanical Slate',   bg: '#FFFFFF', bgAlt: '#F4F7F5', accent: '#166534', text: '#101813' },
+      burgundy: { name: 'Editorial Garnet',  bg: '#FFFFFF', bgAlt: '#F8F5F6', accent: '#881337', text: '#181113' },
+      amber:    { name: 'Warm Bronze',       bg: '#FFFFFF', bgAlt: '#F9F7F3', accent: '#92400E', text: '#1A1612' },
+      teal:     { name: 'Harbor Teal',       bg: '#FFFFFF', bgAlt: '#F3F7F7', accent: '#0F766E', text: '#0E1718' }
     };
 
     const INITIAL_DATA = ${payload};
-    const STORE_KEY = 'pa_html_portfolio_v1';
+    const STORE_KEY = 'pa_html_portfolio_v2';
     let state = loadState();
 
     function loadState() {
@@ -326,14 +299,11 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
       return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
     function applyTheme() {
-      const mode = state.settings.colorMode || 'dark';
-      const theme = THEMES[state.settings.themePreset] || THEMES.vermilion;
-      const t = theme[mode];
-      document.documentElement.setAttribute('data-mode', mode);
-      document.documentElement.style.setProperty('--bg', t[0]);
-      document.documentElement.style.setProperty('--accent', t[1]);
-      document.documentElement.style.setProperty('--text', t[2]);
-      document.getElementById('mode-toggle').textContent = mode === 'dark' ? 'White Mode' : 'Dark Mode';
+      const theme = THEMES[state.settings.themePreset] || THEMES.cobalt;
+      document.documentElement.style.setProperty('--bg', theme.bg);
+      document.documentElement.style.setProperty('--bg-alt', theme.bgAlt);
+      document.documentElement.style.setProperty('--accent', state.settings.accentColor || theme.accent);
+      document.documentElement.style.setProperty('--text', theme.text);
     }
     function render() {
       applyTheme();
@@ -344,11 +314,11 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
       document.getElementById('hero-line-2').textContent = p.secondLineName;
       document.getElementById('hero-headline').textContent = s.heroHeadline;
       document.getElementById('hero-intro').textContent = s.heroIntro;
-      document.getElementById('hero-cta').textContent = s.ctaLabel + ' →';
+      document.getElementById('hero-cta').textContent = (s.ctaLabel || 'Explore My Work') + ' →';
       const hv = document.getElementById('hero-visual');
       hv.innerHTML = p.profileImage
         ? '<img src="' + esc(p.profileImage) + '" alt="' + esc(p.fullName) + '" />'
-        : '<span class="font-display" style="font-size:48px;color:var(--accent);">' + esc((p.secondLineName || 'A').charAt(0)) + '</span><span class="font-mono" style="font-size:11px;color:var(--muted);">' + esc(p.title) + '</span>';
+        : '<span class="font-display italic" style="font-size:48px;color:var(--accent);">' + esc((p.secondLineName || 'A').charAt(0)) + '</span><span class="font-mono" style="font-size:11px;color:var(--muted);">' + esc(p.title) + '</span>';
 
       document.getElementById('about-heading').textContent = a.heading;
       document.getElementById('about-lead').textContent = a.lead;
@@ -356,12 +326,12 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
       document.getElementById('about-philosophy').textContent = '“' + a.philosophy + '”';
       document.getElementById('about-interests').innerHTML = (a.interests || []).map((x, i) => '<div class="list-row"><span>' + esc(x) + '</span><span class="font-mono" style="color:var(--muted);">0' + (i + 1) + '</span></div>').join('');
 
-      document.getElementById('skills-list').innerHTML = (state.skills || []).map(sk => '<div class="list-row"><div><strong class="font-display" style="font-size:24px;font-weight:400;">' + esc(sk.name) + '</strong><p style="font-size:13px;color:var(--muted);">' + esc(sk.note) + '</p></div><span style="color:var(--accent);font-size:12px;">' + esc(sk.category) + '</span></div>').join('');
+      document.getElementById('skills-list').innerHTML = (state.skills || []).map(sk => '<div class="list-row"><div><strong class="font-display" style="font-size:24px;font-weight:500;">' + esc(sk.name) + '</strong><p style="font-size:13px;color:var(--muted);">' + esc(sk.note) + '</p></div><span class="font-mono" style="color:var(--accent);font-size:11px;text-transform:uppercase;">' + esc(sk.category) + '</span></div>').join('');
 
       const pub = (state.projects || []).filter(x => x.published);
       document.getElementById('projects-root').innerHTML = pub.length === 0
-        ? '<div class="empty-box"><h3 class="font-display" style="font-size:clamp(1.8rem,4vw,3.2rem);">GOOD IDEAS ARE TAKING SHAPE.</h3><p class="prose">New experiments and projects are coming soon.</p></div>'
-        : '<div class="projects-grid">' + pub.map(pr => '<article class="project-card"><div class="project-media">' + (pr.coverImage ? '<img src="' + esc(pr.coverImage) + '" alt="' + esc(pr.title) + '" />' : '<span class="font-display" style="font-size:28px;">' + esc(pr.title) + '</span>') + '</div><p style="font-size:12px;color:var(--muted);">' + esc(pr.category) + ' · ' + esc(pr.year) + '</p><h3 class="font-display" style="font-size:28px;margin:6px 0;">' + esc(pr.title) + '</h3><p class="prose" style="margin-top:0;">' + esc(pr.summary) + '</p></article>').join('') + '</div>';
+        ? '<div class="empty-box"><h3 class="font-display" style="font-size:clamp(1.8rem,4vw,3rem);font-weight:500;">Good ideas are taking shape.</h3><p class="prose">New experiments and selected GitHub repositories will be published here soon.</p></div>'
+        : '<div class="projects-grid">' + pub.map(pr => '<article class="project-card"><div class="project-media">' + (pr.coverImage ? '<img src="' + esc(pr.coverImage) + '" alt="' + esc(pr.title) + '" />' : '<span class="font-display" style="font-size:26px;">' + esc(pr.title) + '</span>') + '</div><div class="project-body"><p class="font-mono" style="font-size:11px;color:var(--accent);text-transform:uppercase;">' + esc(pr.category) + ' · ' + esc(pr.year) + '</p><h3 class="font-display" style="font-size:26px;font-weight:500;margin:8px 0;">' + esc(pr.title) + '</h3><p class="prose" style="margin-top:0;">' + esc(pr.summary) + '</p>' + (pr.githubUrl ? '<a href="' + esc(pr.githubUrl) + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px;font-size:12px;color:var(--accent);border-bottom:1px solid var(--accent);">View on GitHub →</a>' : '') + '</div></article>').join('') + '</div>';
 
       document.getElementById('contact-heading').textContent = s.contactHeading;
       document.getElementById('contact-subtext').textContent = s.contactSubtext;
@@ -383,13 +353,7 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
     requestAnimationFrame(() => document.getElementById('intro-bar').style.width = '100%');
     const closeIntro = () => introEl.classList.add('done');
     document.getElementById('skip-intro').onclick = closeIntro;
-    setTimeout(closeIntro, 2600);
-
-    // Public dark/white toggle
-    document.getElementById('mode-toggle').onclick = () => {
-      state.settings.colorMode = state.settings.colorMode === 'dark' ? 'light' : 'dark';
-      saveState(); render();
-    };
+    setTimeout(closeIntro, 2400);
 
     // Contact form
     document.getElementById('contact-form').onsubmit = (e) => {
@@ -406,17 +370,17 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
       document.getElementById('o-intro').value = state.settings.heroIntro;
       const grid = document.getElementById('owner-themes');
       grid.innerHTML = Object.entries(THEMES).map(([id, t]) =>
-        '<button type="button" class="theme-btn ' + (state.settings.themePreset === id ? 'active' : '') + '" data-theme="' + id + '"><span class="swatch" style="background:' + t.dark[1] + ';"></span>' + t.name + '</button>'
+        '<button type="button" class="theme-btn ' + (state.settings.themePreset === id ? 'active' : '') + '" data-theme="' + id + '"><span class="swatch" style="background:' + t.accent + ';"></span>' + t.name + '</button>'
       ).join('');
       grid.querySelectorAll('[data-theme]').forEach(btn => btn.onclick = () => {
-        state.settings.themePreset = btn.getAttribute('data-theme');
+        const id = btn.getAttribute('data-theme');
+        state.settings.themePreset = id;
+        state.settings.accentColor = THEMES[id].accent;
         saveState(); render(); openOwner();
       });
       document.getElementById('owner-modal').classList.add('open');
     }
     document.getElementById('owner-close').onclick = () => document.getElementById('owner-modal').classList.remove('open');
-    document.getElementById('owner-dark').onclick = () => { state.settings.colorMode = 'dark'; saveState(); render(); };
-    document.getElementById('owner-light').onclick = () => { state.settings.colorMode = 'light'; saveState(); render(); };
     document.getElementById('owner-save').onclick = () => {
       state.settings.heroHeadline = document.getElementById('o-headline').value;
       state.settings.heroIntro = document.getElementById('o-intro').value;
@@ -434,7 +398,7 @@ export function downloadStandaloneHtml(data: PortfolioData): void {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'portfolio-backup.json'; a.click();
     };
 
-    // Secret keyboard shortcut: Ctrl+Shift+O or typing "owner" / "abhishek"
+    // Secret keyboard shortcut: Ctrl+Shift+O or typing "owner" / "abhishek" / "/owner"
     let buffer = '';
     window.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'o') {

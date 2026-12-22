@@ -7,9 +7,9 @@ export const OWNER_SESSION_KEY = 'pa_owner_session_v1';
 
 // Generated abstract editorial art assets (strictly non-portrait)
 export const EDITORIAL_ASSETS = {
-  heroSculpture: '/src/assets/images/editorial_hero_sculpture_1797905097138.jpg',
-  aboutForm: '/src/assets/images/editorial_about_form_1797905093890.jpg',
-  processStudy: '/src/assets/images/editorial_process_study_1797905097792.jpg',
+  heroSculpture: '/src/assets/images/pro_white_sculpture_1797947750083.jpg',
+  aboutForm: '/src/assets/images/pro_white_planes_1797947751299.jpg',
+  processStudy: '/src/assets/images/pro_white_glass_1797947749987.jpg',
 };
 
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
@@ -44,47 +44,228 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       'Emerging Technology',
     ],
   },
-  // Clean unrated areas of exploration derived directly from the owner's brief.
-  // No invented skill percentages or proficiency claims.
+  // User's exact self-reported skills and proficiency levels.
   skills: [
     {
-      id: 'sk_ai_systems',
-      name: 'Artificial Intelligence & Systems Thinking',
+      id: 'sk_ai_tools',
+      name: 'AI Tools & Prompt Engineering',
       category: 'Artificial Intelligence',
-      note: 'Exploring applied AI workflows, problem framing, and intelligent software design.',
+      note: 'Intermediate',
       order: 0,
     },
     {
-      id: 'sk_programming',
-      name: 'Software Development & Problem Solving',
+      id: 'sk_python',
+      name: 'Python Programming',
       category: 'Programming Languages',
-      note: 'Building clear, maintainable logic and experimenting across modern programming foundations.',
+      note: 'Beginner–Intermediate',
       order: 1,
     },
     {
-      id: 'sk_web_dev',
-      name: 'Modern Web Architecture',
-      category: 'Web Development',
-      note: 'Crafting responsive, accessible interfaces with strong typography and clean structure.',
+      id: 'sk_sql',
+      name: 'SQL / DBMS',
+      category: 'Programming Languages',
+      note: 'Beginner–Intermediate',
       order: 2,
     },
     {
-      id: 'sk_creative_dev',
-      name: 'Creative Development & Motion',
-      category: 'Creative Development',
-      note: 'Pairing interaction design, smooth transitions, and editorial composition.',
+      id: 'sk_java',
+      name: 'Java Programming',
+      category: 'Programming Languages',
+      note: 'Beginner',
       order: 3,
     },
     {
-      id: 'sk_visual_design',
-      name: 'Visual Exploration & Digital Aesthetics',
-      category: '3D & Visual Design',
-      note: 'Studying contrast, spatial rhythm, and minimal visual storytelling.',
+      id: 'sk_html_css',
+      name: 'HTML & CSS',
+      category: 'Web Development',
+      note: 'Beginner–Intermediate',
       order: 4,
     },
+    {
+      id: 'sk_javascript',
+      name: 'JavaScript',
+      category: 'Web Development',
+      note: 'Beginner',
+      order: 5,
+    },
+    {
+      id: 'sk_git_github',
+      name: 'Git & GitHub',
+      category: 'Tools & Cloud',
+      note: 'Beginner–Intermediate',
+      order: 6,
+    },
+    {
+      id: 'sk_firebase_auth',
+      name: 'Firebase Authentication',
+      category: 'Tools & Cloud',
+      note: 'Learning',
+      order: 7,
+    },
   ],
-  // Strictly empty — zero fabricated projects.
-  projects: [],
+  // Verified GitHub repositories supplied by Pathaboyina Abhishek.
+  projects: [
+    {
+      id: 'proj_campus_fest',
+      title: 'CampusFest',
+      category: 'Full-Stack Web',
+      summary:
+        'A Flask event portal for college clubs featuring registrations, test payments, QR ticket check-in, analytics, feedback, and digital certificates.',
+      description:
+        'Built for the NSRIT Launch Pad Hack Fest 2026 problem statement.\n\nIncludes event CRUD with poster uploads, paginated listings with category/date/search filters, capacity-aware registrations (including hackathon team names), Razorpay test integration, venue QR ticket scanning, broadcasts, live analytics, feedback collection, and generated digital certificates.',
+      coverImage: '/src/assets/images/proj_campus_fest_1797948594785.jpg',
+      galleryImages: [],
+      technologies: ['Python', 'Flask'],
+      projectUrl: '',
+      githubUrl: 'https://github.com/abhishekpathaboyina2007-png/Campus-Fest',
+      featured: true,
+      published: true,
+      year: '2026',
+      order: 0,
+      createdAt: '2026-05-07T02:06:40Z',
+      updatedAt: '2026-05-07T02:07:08Z',
+    },
+    {
+      id: 'proj_cafeq',
+      title: 'CaféQ — Campus Cafeteria',
+      category: 'Full-Stack Web',
+      summary:
+        'Campus cafeteria pre-order system with searchable menus, cart and GST calculation, combo suggestions, eco-mode toggle, and wallet checkout.',
+      description:
+        'Full-stack cafeteria pre-ordering web app built with Flask, SQLAlchemy, SQLite, and Bootstrap 5.\n\nFeatures demo student and vendor accounts, menu search and category filtering, cart controls with 5% GST calculation, combo recommendations, wallet balance checkout, and an eco-mode banner and toggle.',
+      coverImage: '/src/assets/images/proj_cafeq_1797948595160.jpg',
+      galleryImages: [],
+      technologies: ['Python', 'Flask', 'SQLAlchemy', 'SQLite', 'Bootstrap 5'],
+      projectUrl: '',
+      githubUrl: 'https://github.com/abhishekpathaboyina2007-png/CafeQ---Cafeteria',
+      featured: true,
+      published: true,
+      year: '2026',
+      order: 1,
+      createdAt: '2026-04-13T08:06:53Z',
+      updatedAt: '2026-05-07T02:05:41Z',
+    },
+    {
+      id: 'proj_online_course',
+      title: 'Online Course Registration',
+      category: 'Full-Stack Web',
+      summary:
+        'Multi-role academic course registration platform with real-time seat tracking, conflict detection, digital wallet, and admin analytics.',
+      description:
+        'A full-stack Flask application serving Student, Faculty, and Admin roles.\n\nIncludes concurrency-safe seat management, schedule conflict detection before enrollment, digital wallet top-ups and auto-debits, an 80% refund policy on course drops, email confirmations via Flask-Mail, search and filtering, and department enrollment reports.',
+      coverImage: '/src/assets/images/proj_online_course_1797948597187.jpg',
+      galleryImages: [],
+      technologies: ['Python', 'Flask', 'HTML', 'Flask-Mail'],
+      projectUrl: '',
+      githubUrl: 'https://github.com/abhishekpathaboyina2007-png/Online-Course',
+      featured: false,
+      published: true,
+      year: '2026',
+      order: 2,
+      createdAt: '2026-04-29T10:23:16Z',
+      updatedAt: '2026-04-29T10:33:41Z',
+    },
+    {
+      id: 'proj_lib26',
+      title: 'LIB-26 Library System',
+      category: 'Full-Stack Web',
+      summary:
+        'Web-based library management application backed by a Python server, HTML templates, and SQLite database.',
+      description:
+        'Repository structured around a Python backend (app.py), SQLite database (library.db), HTML templates, and static assets for managing library records.',
+      coverImage: '/src/assets/images/proj_lib26_1797948594875.jpg',
+      galleryImages: [],
+      technologies: ['Python', 'HTML', 'SQLite'],
+      projectUrl: '',
+      githubUrl: 'https://github.com/abhishekpathaboyina2007-png/LIB-26',
+      featured: false,
+      published: true,
+      year: '2026',
+      order: 3,
+      createdAt: '2026-04-05T10:20:06Z',
+      updatedAt: '2026-04-09T16:34:41Z',
+    },
+    {
+      id: 'proj_video_library',
+      title: 'Video Library',
+      category: 'Web Development',
+      summary:
+        'JavaScript and HTML video library web application featuring a viewer interface and a separate admin panel.',
+      description:
+        'Browser-based video library project organized with a main public interface (index.html, app.js), an admin dashboard (admin.html, admin.js), and web app icon assets.',
+      coverImage: '/src/assets/images/proj_video_library_1797948614066.jpg',
+      galleryImages: [],
+      technologies: ['JavaScript', 'HTML'],
+      projectUrl: '',
+      githubUrl: 'https://github.com/abhishekpathaboyina2007-png/Video-library',
+      featured: false,
+      published: true,
+      year: '2026',
+      order: 4,
+      createdAt: '2026-11-27T15:50:35Z',
+      updatedAt: '2026-11-30T14:12:35Z',
+    },
+    {
+      id: 'proj_artisan_ai',
+      title: 'Artisan AI',
+      category: 'AI & Creative',
+      summary:
+        'Linked AI project repository. Details can be expanded here once the repository is publicly visible on GitHub.',
+      description:
+        'Linked directly to the provided GitHub repository URL. This repository was not publicly readable via the GitHub API during import, so its summary and tech stack can be edited anytime in Owner Studio.',
+      coverImage: '/src/assets/images/proj_artisan_ai_1797948612882.jpg',
+      galleryImages: [],
+      technologies: [],
+      projectUrl: '',
+      githubUrl: 'https://github.com/abhishekpathaboyina2007-png/Artisan-Ai',
+      featured: false,
+      published: true,
+      year: '2026',
+      order: 5,
+      createdAt: '2026-12-22T06:00:00Z',
+      updatedAt: '2026-12-22T06:00:00Z',
+    },
+    {
+      id: 'proj_student_attendance',
+      title: 'Student Attendance System',
+      category: 'Full-Stack Web',
+      summary:
+        'Flask and SQLite attendance management portal supporting initial Admin setup and Faculty account registration.',
+      description:
+        'Web-based student attendance management application built with Flask, SQLite, HTML, and CSS.\n\nIncludes a first-login registration flow to create an Admin account, followed by onboarding for Faculty users.',
+      coverImage: '/src/assets/images/proj_student_attendance_1797948614546.jpg',
+      galleryImages: [],
+      technologies: ['Python', 'Flask', 'SQLite', 'HTML', 'CSS'],
+      projectUrl: '',
+      githubUrl: 'https://github.com/abhishekpathaboyina2007-png/Student-attendce',
+      featured: false,
+      published: true,
+      year: '2026',
+      order: 6,
+      createdAt: '2026-04-14T03:36:27Z',
+      updatedAt: '2026-04-14T03:37:08Z',
+    },
+    {
+      id: 'proj_student_tracker',
+      title: 'Student Tracker',
+      category: 'Python',
+      summary:
+        'A lightweight Python and HTML web application structured for tracking student records.',
+      description:
+        'Built around a Python backend (app.py), HTML templates, and a local instance data folder.',
+      coverImage: '/src/assets/images/proj_student_tracker_1797948614247.jpg',
+      galleryImages: [],
+      technologies: ['Python', 'HTML'],
+      projectUrl: '',
+      githubUrl: 'https://github.com/abhishekpathaboyina2007-png/Student-Tracker',
+      featured: false,
+      published: true,
+      year: '2026',
+      order: 7,
+      createdAt: '2026-04-12T11:15:18Z',
+      updatedAt: '2026-04-12T11:16:08Z',
+    },
+  ],
   // Strictly empty — zero fabricated employment history or achievements.
   experience: [],
   settings: {
@@ -95,10 +276,10 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     contactHeading: "HAVE AN IDEA? LET'S BUILD IT.",
     contactSubtext:
       'Whether you want to talk about artificial intelligence, creative development, or a thoughtful collaboration, feel free to reach out.',
-    footerTagline: 'Crafted with curiosity, restraint, and precision.',
-    accentColor: '#FF421A',
-    themePreset: 'vermilion',
-    colorMode: 'dark',
+    footerTagline: 'Crafted with clarity, curiosity, and precision.',
+    accentColor: '#1B4DFF',
+    themePreset: 'cobalt',
+    colorMode: 'light',
     isPubliclyVisible: true,
     showProcessSection: true,
     showExperienceSection: true,
@@ -113,13 +294,66 @@ export function loadPortfolioData(): PortfolioData {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_PORTFOLIO_DATA;
     const parsed = JSON.parse(raw) as Partial<PortfolioData>;
+    const mergedSettings = {
+      ...DEFAULT_PORTFOLIO_DATA.settings,
+      ...(parsed.settings ?? {}),
+    };
+    const migratedFlagKey = 'pa_pro_white_migrated_v2';
+    if (!localStorage.getItem(migratedFlagKey)) {
+      localStorage.setItem(migratedFlagKey, '1');
+      mergedSettings.colorMode = 'light';
+      mergedSettings.themePreset = 'cobalt';
+      mergedSettings.accentColor = '#1B4DFF';
+    } else {
+      mergedSettings.colorMode = 'light';
+    }
+
+    let nextSkills = Array.isArray(parsed.skills)
+      ? parsed.skills
+      : DEFAULT_PORTFOLIO_DATA.skills;
+    let nextProjects = Array.isArray(parsed.projects) ? parsed.projects : [];
+
+    // One-time migration to load the owner's real skills & GitHub repositories
+    // into existing browser sessions without wiping messages or settings.
+    const realContentFlag = 'pa_real_skills_projects_v1';
+    if (!localStorage.getItem(realContentFlag)) {
+      localStorage.setItem(realContentFlag, '1');
+      nextSkills = DEFAULT_PORTFOLIO_DATA.skills;
+      const existingUrls = new Set(
+        nextProjects.map((p) => (p.githubUrl || '').toLowerCase())
+      );
+      const missingRepos = DEFAULT_PORTFOLIO_DATA.projects.filter(
+        (p) => !existingUrls.has((p.githubUrl || '').toLowerCase())
+      );
+      nextProjects = [...nextProjects, ...missingRepos].map((p, idx) => ({
+        ...p,
+        order: idx,
+      }));
+      const updatedPayload: PortfolioData = {
+        profile: { ...DEFAULT_PORTFOLIO_DATA.profile, ...(parsed.profile ?? {}) },
+        about: { ...DEFAULT_PORTFOLIO_DATA.about, ...(parsed.about ?? {}) },
+        skills: nextSkills,
+        projects: nextProjects,
+        experience: Array.isArray(parsed.experience) ? parsed.experience : [],
+        settings: mergedSettings,
+        messages: Array.isArray(parsed.messages) ? parsed.messages : [],
+        activity: Array.isArray(parsed.activity) ? parsed.activity : [],
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedPayload));
+      } catch {
+        // Ignore storage quota issues during migration
+      }
+      return updatedPayload;
+    }
+
     return {
       profile: { ...DEFAULT_PORTFOLIO_DATA.profile, ...(parsed.profile ?? {}) },
       about: { ...DEFAULT_PORTFOLIO_DATA.about, ...(parsed.about ?? {}) },
-      skills: Array.isArray(parsed.skills) ? parsed.skills : DEFAULT_PORTFOLIO_DATA.skills,
-      projects: Array.isArray(parsed.projects) ? parsed.projects : [],
+      skills: nextSkills,
+      projects: nextProjects,
       experience: Array.isArray(parsed.experience) ? parsed.experience : [],
-      settings: { ...DEFAULT_PORTFOLIO_DATA.settings, ...(parsed.settings ?? {}) },
+      settings: mergedSettings,
       messages: Array.isArray(parsed.messages) ? parsed.messages : [],
       activity: Array.isArray(parsed.activity) ? parsed.activity : [],
     };

@@ -68,10 +68,10 @@ export function ContactSection({
   const mailtoHref = `mailto:${encodeURIComponent(profile.email)}`;
 
   return (
-    <section id="contact" className="py-24 md:py-36 hairline-t bg-canvas">
+    <section id="contact" className="py-24 md:py-36 hairline-t bg-canvas-alt">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <Reveal>
-          <span className="font-mono-tech text-xs tracking-[0.14em] text-accent block mb-6">
+          <span className="font-mono-tech text-xs tracking-[0.14em] uppercase text-accent block mb-5">
             06 — Contact
           </span>
         </Reveal>
@@ -80,7 +80,7 @@ export function ContactSection({
           <div className="lg:col-span-5">
             <Reveal>
               <h2
-                className="font-display text-[clamp(2.35rem,5.2vw,4.7rem)] leading-[0.96] tracking-[-0.02em] text-primary"
+                className="font-display text-[clamp(2.5rem,5.2vw,4.8rem)] leading-[1.02] tracking-[-0.02em] text-primary"
                 style={{ textWrap: 'balance' }}
               >
                 {settings.contactHeading}
@@ -97,12 +97,12 @@ export function ContactSection({
                   className="flex items-center justify-between gap-4 py-5 group"
                 >
                   <div className="min-w-0">
-                    <span className="text-xs text-secondary block mb-1">Email</span>
+                    <span className="text-xs text-muted block mb-1">Email</span>
                     <span className="text-sm md:text-base text-primary group-hover:text-accent transition-colors break-all">
                       {profile.email}
                     </span>
                   </div>
-                  <Mail className="w-4 h-4 text-secondary group-hover:text-accent transition-colors shrink-0" />
+                  <Mail className="w-4 h-4 text-muted group-hover:text-accent transition-colors shrink-0" />
                 </a>
 
                 {safeGithub && (
@@ -113,12 +113,12 @@ export function ContactSection({
                     className="flex items-center justify-between gap-4 py-5 group"
                   >
                     <div className="min-w-0">
-                      <span className="text-xs text-secondary block mb-1">GitHub</span>
+                      <span className="text-xs text-muted block mb-1">GitHub</span>
                       <span className="text-sm md:text-base text-primary group-hover:text-accent transition-colors truncate block">
                         {safeGithub.replace(/^https?:\/\//, '')}
                       </span>
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-secondary group-hover:text-accent transition-colors shrink-0" />
+                    <ArrowUpRight className="w-4 h-4 text-muted group-hover:text-accent transition-colors shrink-0" />
                   </a>
                 )}
 
@@ -130,12 +130,12 @@ export function ContactSection({
                     className="flex items-center justify-between gap-4 py-5 group"
                   >
                     <div className="min-w-0">
-                      <span className="text-xs text-secondary block mb-1">LinkedIn</span>
+                      <span className="text-xs text-muted block mb-1">LinkedIn</span>
                       <span className="text-sm md:text-base text-primary group-hover:text-accent transition-colors truncate block">
                         {safeLinkedin.replace(/^https?:\/\//, '')}
                       </span>
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-secondary group-hover:text-accent transition-colors shrink-0" />
+                    <ArrowUpRight className="w-4 h-4 text-muted group-hover:text-accent transition-colors shrink-0" />
                   </a>
                 )}
 
@@ -150,14 +150,14 @@ export function ContactSection({
                       className="flex items-center justify-between gap-4 py-5 group"
                     >
                       <div className="min-w-0">
-                        <span className="text-xs text-secondary block mb-1">
+                        <span className="text-xs text-muted block mb-1">
                           {link.label}
                         </span>
                         <span className="text-sm md:text-base text-primary group-hover:text-accent transition-colors truncate block">
                           {link.url.replace(/^https?:\/\//, '')}
                         </span>
                       </div>
-                      <ArrowUpRight className="w-4 h-4 text-secondary group-hover:text-accent transition-colors shrink-0" />
+                      <ArrowUpRight className="w-4 h-4 text-muted group-hover:text-accent transition-colors shrink-0" />
                     </a>
                   ))}
               </div>
@@ -169,13 +169,13 @@ export function ContactSection({
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="bg-surface hairline p-7 md:p-11 space-y-7"
+                className="bg-surface border border-subtle p-7 md:p-11 space-y-7"
               >
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-xs text-secondary mb-2"
+                      className="block text-xs font-medium text-secondary mb-2"
                     >
                       Your Name
                     </label>
@@ -188,7 +188,7 @@ export function ContactSection({
                         setSubmitState('idle');
                       }}
                       placeholder="Full name"
-                      className="w-full bg-transparent border-b border-strong focus:border-accent py-3 text-sm text-primary placeholder:opacity-45 focus:outline-none transition-colors"
+                      className="w-full bg-transparent border-b border-strong focus:border-accent py-3 text-sm text-primary placeholder:text-muted focus:outline-none transition-colors"
                     />
                     {errors.name && (
                       <p className="mt-2 text-xs text-accent">{errors.name}</p>
@@ -198,7 +198,7 @@ export function ContactSection({
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-xs text-secondary mb-2"
+                      className="block text-xs font-medium text-secondary mb-2"
                     >
                       Email Address
                     </label>
@@ -211,7 +211,7 @@ export function ContactSection({
                         setSubmitState('idle');
                       }}
                       placeholder="you@example.com"
-                      className="w-full bg-transparent border-b border-strong focus:border-accent py-3 text-sm text-primary placeholder:opacity-45 focus:outline-none transition-colors"
+                      className="w-full bg-transparent border-b border-strong focus:border-accent py-3 text-sm text-primary placeholder:text-muted focus:outline-none transition-colors"
                     />
                     {errors.email && (
                       <p className="mt-2 text-xs text-accent">{errors.email}</p>
@@ -222,7 +222,7 @@ export function ContactSection({
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="block text-xs text-secondary mb-2"
+                    className="block text-xs font-medium text-secondary mb-2"
                   >
                     Subject
                   </label>
@@ -235,7 +235,7 @@ export function ContactSection({
                       setSubmitState('idle');
                     }}
                     placeholder="Project idea, collaboration, or hello"
-                    className="w-full bg-transparent border-b border-strong focus:border-accent py-3 text-sm text-primary placeholder:opacity-45 focus:outline-none transition-colors"
+                    className="w-full bg-transparent border-b border-strong focus:border-accent py-3 text-sm text-primary placeholder:text-muted focus:outline-none transition-colors"
                   />
                   {errors.subject && (
                     <p className="mt-2 text-xs text-accent">{errors.subject}</p>
@@ -245,7 +245,7 @@ export function ContactSection({
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs text-secondary mb-2"
+                    className="block text-xs font-medium text-secondary mb-2"
                   >
                     Message
                   </label>
@@ -258,7 +258,7 @@ export function ContactSection({
                       setSubmitState('idle');
                     }}
                     placeholder="Tell me a little about what you're thinking..."
-                    className="w-full bg-transparent border-b border-strong focus:border-accent py-3 text-sm text-primary placeholder:opacity-45 focus:outline-none resize-y transition-colors"
+                    className="w-full bg-transparent border-b border-strong focus:border-accent py-3 text-sm text-primary placeholder:text-muted focus:outline-none resize-y transition-colors"
                   />
                   {errors.message && (
                     <p className="mt-2 text-xs text-accent">{errors.message}</p>
@@ -266,7 +266,7 @@ export function ContactSection({
                 </div>
 
                 {submitState === 'saved' && (
-                  <div className="flex items-start gap-3 p-4 bg-canvas-alt hairline">
+                  <div className="flex items-start gap-3 p-4 bg-canvas-alt border border-subtle">
                     <CheckCircle2 className="w-4 h-4 text-accent mt-0.5 shrink-0" />
                     <div className="text-xs leading-relaxed text-primary">
                       <p className="font-medium">

@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { ColorMode, PortfolioData, ProjectItem } from '../types/portfolio';
+import { PortfolioData, ProjectItem } from '../types/portfolio';
 import { SaveResult } from '../hooks/usePortfolioStore';
 import { useSecretOwnerTrigger } from '../hooks/useSecretOwnerTrigger';
 import { IntroAnimation } from '../components/IntroAnimation';
@@ -20,8 +20,6 @@ interface PortfolioPageProps {
   onIntroComplete: () => void;
   onReplayIntro: () => void;
   onOpenOwner: () => void;
-  onToggleColorMode: () => void;
-  colorMode: ColorMode;
   onSubmitMessage: (msg: {
     name: string;
     email: string;
@@ -36,8 +34,6 @@ export function PortfolioPage({
   onIntroComplete,
   onReplayIntro,
   onOpenOwner,
-  onToggleColorMode,
-  colorMode,
   onSubmitMessage,
 }: PortfolioPageProps) {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -80,8 +76,6 @@ export function PortfolioPage({
       />
 
       <Navbar
-        colorMode={colorMode}
-        onToggleColorMode={onToggleColorMode}
         onNavigateSection={scrollToSection}
         onBrandSecretTap={registerSecretTap}
       />

@@ -118,13 +118,13 @@ export function SkillsView({
         </div>
         <div>
           <label className="block text-xs text-secondary mb-2">
-            Short Context Note (optional)
+            Proficiency or Short Note
           </label>
           <input
             type="text"
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="Brief description of what you explore or build"
+            placeholder="e.g., Beginner–Intermediate, Intermediate, Learning"
             className="w-full bg-canvas border border-strong focus:border-accent px-4 py-3 text-sm text-primary focus:outline-none"
           />
         </div>

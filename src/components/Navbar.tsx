@@ -1,11 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, Moon, Sun, X } from 'lucide-react';
-import { ColorMode } from '../types/portfolio';
+import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
-  colorMode: ColorMode;
-  onToggleColorMode: () => void;
   onNavigateSection: (sectionId: string) => void;
   onBrandSecretTap: () => void;
 }
@@ -18,8 +15,6 @@ const NAV_ITEMS = [
 ];
 
 export function Navbar({
-  colorMode,
-  onToggleColorMode,
   onNavigateSection,
   onBrandSecretTap,
 }: NavbarProps) {
@@ -76,26 +71,12 @@ export function Navbar({
             ))}
           </nav>
 
-          {/* Zone 3: Theme toggle + primary action */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={onToggleColorMode}
-              aria-label={colorMode === 'dark' ? 'Switch to white mode' : 'Switch to dark mode'}
-              title={colorMode === 'dark' ? 'White Mode' : 'Dark Mode'}
-              className="p-2 border border-subtle text-secondary hover:text-accent hover:border-accent transition-colors cursor-pointer"
-            >
-              {colorMode === 'dark' ? (
-                <Sun className="w-4 h-4" />
-              ) : (
-                <Moon className="w-4 h-4" />
-              )}
-            </button>
-
+          {/* Zone 3: Single primary contact action */}
+          <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => handleLink('contact')}
-              className="hidden md:inline-flex items-center px-5 py-2 text-xs font-medium tracking-wide bg-accent hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden md:inline-flex items-center px-5 py-2.5 text-xs font-medium tracking-wide bg-accent hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
             >
               Contact
             </button>

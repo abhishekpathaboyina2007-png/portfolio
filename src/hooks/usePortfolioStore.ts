@@ -38,14 +38,13 @@ export function usePortfolioStore() {
     return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
-  // Apply dynamic theme preset + dark/white color mode immediately
+  // Apply dynamic professional white-mode theme preset immediately
   useEffect(() => {
     applyThemeToDocument(
-      data.settings.themePreset || 'vermilion',
-      data.settings.colorMode || 'dark',
+      data.settings.themePreset || 'cobalt',
       data.settings.accentColor
     );
-  }, [data.settings.themePreset, data.settings.colorMode, data.settings.accentColor]);
+  }, [data.settings.themePreset, data.settings.accentColor]);
 
   const commit = useCallback((updater: (prev: PortfolioData) => PortfolioData): SaveResult => {
     let result: SaveResult = { ok: true };

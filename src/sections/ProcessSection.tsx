@@ -12,25 +12,25 @@ interface ProcessSectionProps {
 const STAGES = [
   {
     number: '01',
-    title: 'DISCOVER',
+    title: 'Discover',
     description:
       'Listen closely to the problem, question assumptions, and map out what genuinely deserves to be built before writing a single line of code.',
   },
   {
     number: '02',
-    title: 'EXPERIMENT',
+    title: 'Experiment',
     description:
       'Prototype quickly across algorithms, interaction patterns, and visual rhythms — treating curiosity and iteration as core creative tools.',
   },
   {
     number: '03',
-    title: 'CREATE',
+    title: 'Create',
     description:
       'Shape the strongest concepts into structured software and expressive interfaces with clean architecture and disciplined visual hierarchy.',
   },
   {
     number: '04',
-    title: 'REFINE',
+    title: 'Refine',
     description:
       'Test responsiveness, motion cadence, contrast, and edge cases until every interaction feels effortless and intentional.',
   },
@@ -48,18 +48,18 @@ export function ProcessSection({
   }
 
   return (
-    <section id="process" className="py-24 md:py-36 hairline-t bg-canvas-alt">
+    <section id="process" className="py-24 md:py-36 hairline-t bg-canvas">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         {showProcess && (
           <>
             <Reveal>
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12">
                 <div className="lg:col-span-7">
-                  <span className="font-mono-tech text-xs tracking-[0.14em] text-accent block mb-5">
+                  <span className="font-mono-tech text-xs tracking-[0.14em] uppercase text-accent block mb-4">
                     05 — Creative Process
                   </span>
                   <h2
-                    className="font-display text-[clamp(2.2rem,4.6vw,4.2rem)] leading-[1.0] tracking-[-0.02em] text-primary"
+                    className="font-display text-[clamp(2.3rem,4.8vw,4.3rem)] leading-[1.03] tracking-[-0.02em] text-primary"
                     style={{ textWrap: 'balance' }}
                   >
                     How Ideas Become Digital Form
@@ -74,35 +74,30 @@ export function ProcessSection({
             </Reveal>
 
             <Reveal delay={0.08} className="mb-14">
-              <div className="aspect-[16/9] md:aspect-[21/8] w-full bg-surface hairline overflow-hidden">
+              <div className="aspect-[16/9] md:aspect-[21/8] w-full bg-canvas-alt border border-subtle overflow-hidden">
                 <EditorialImage
                   src={EDITORIAL_ASSETS.processStudy}
-                  alt="Abstract layered dark smoked glass planes illuminated by a warm vermilion beam"
-                  fallbackLabel="Process"
+                  alt="Minimalist sunlit architectural glass atrium in clean daylight"
+                  fallbackLabel="Studio"
                   className="w-full h-full object-cover"
                 />
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 hairline">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {STAGES.map((stage, idx) => (
                 <Reveal
                   key={stage.number}
                   delay={idx * 0.06}
-                  className="bg-canvas-alt hover:bg-surface transition-colors p-8 md:p-9 flex flex-col justify-between min-h-[260px] hairline"
+                  className="pro-card p-8 flex flex-col justify-between min-h-[250px]"
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="font-display text-5xl md:text-6xl leading-none text-accent tabular-nums">
+                  <div className="flex items-start justify-between gap-4 pb-5 hairline-b">
+                    <span className="font-display italic text-4xl leading-none text-accent tabular-nums">
                       {stage.number}
                     </span>
-                    <span
-                      className="h-[1px] w-8 mt-3"
-                      style={{ backgroundColor: 'var(--border-strong)' }}
-                      aria-hidden="true"
-                    />
                   </div>
-                  <div className="mt-10">
-                    <h3 className="text-sm tracking-[0.16em] font-semibold text-primary mb-3">
+                  <div className="mt-8">
+                    <h3 className="font-display text-2xl text-primary mb-2.5">
                       {stage.title}
                     </h3>
                     <p className="text-sm leading-relaxed text-secondary">
@@ -118,10 +113,10 @@ export function ProcessSection({
         {showExperience && orderedExperience.length > 0 && (
           <div className={showProcess ? 'mt-28 pt-20 hairline-t' : ''}>
             <Reveal>
-              <span className="font-mono-tech text-xs tracking-[0.14em] text-accent block mb-4">
+              <span className="font-mono-tech text-xs uppercase tracking-[0.14em] text-accent block mb-4">
                 Experience
               </span>
-              <h3 className="font-display text-3xl md:text-5xl text-primary mb-12">
+              <h3 className="font-display text-4xl md:text-5xl text-primary mb-12">
                 Selected Timeline
               </h3>
             </Reveal>
@@ -129,12 +124,12 @@ export function ProcessSection({
               {orderedExperience.map((item) => (
                 <Reveal key={item.id}>
                   <div className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
-                    <div className="md:col-span-3 font-mono-tech text-xs text-secondary">
+                    <div className="md:col-span-3 font-mono-tech text-xs text-secondary tabular-nums">
                       {item.period}
                     </div>
                     <div className="md:col-span-5">
                       <h4 className="font-display text-2xl text-primary">{item.role}</h4>
-                      <p className="text-sm text-accent mt-1">
+                      <p className="text-sm font-medium text-accent mt-1">
                         {item.organization}
                         {item.location ? ` · ${item.location}` : ''}
                       </p>

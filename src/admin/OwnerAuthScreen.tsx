@@ -1,6 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { ArrowLeft, KeyRound, Lock, Moon, ShieldAlert, Sun } from 'lucide-react';
-import { ColorMode } from '../types/portfolio';
+import { ArrowLeft, KeyRound, Lock, ShieldAlert } from 'lucide-react';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 
 interface OwnerAuthScreenProps {
@@ -8,8 +7,6 @@ interface OwnerAuthScreenProps {
   hasPassphrase: boolean;
   authError: string | null;
   isSubmitting: boolean;
-  colorMode: ColorMode;
-  onToggleColorMode: () => void;
   onSetup: (passphrase: string, confirm: string) => Promise<boolean>;
   onUnlock: (passphrase: string) => Promise<boolean>;
   onResetLock: () => void;
@@ -21,8 +18,6 @@ export function OwnerAuthScreen({
   hasPassphrase,
   authError,
   isSubmitting,
-  colorMode,
-  onToggleColorMode,
   onSetup,
   onUnlock,
   onResetLock,
@@ -47,57 +42,43 @@ export function OwnerAuthScreen({
         <button
           type="button"
           onClick={onBackHome}
-          className="inline-flex items-center gap-2 text-xs text-secondary hover:text-primary transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 text-xs text-secondary hover:text-accent transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Portfolio</span>
         </button>
 
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={onToggleColorMode}
-            aria-label={colorMode === 'dark' ? 'Switch to white mode' : 'Switch to dark mode'}
-            className="p-2 border border-subtle text-secondary hover:text-accent hover:border-accent transition-colors cursor-pointer"
-          >
-            {colorMode === 'dark' ? (
-              <Sun className="w-4 h-4" />
-            ) : (
-              <Moon className="w-4 h-4" />
-            )}
-          </button>
-          <span className="font-mono-tech text-xs text-secondary">/owner</span>
-        </div>
+        <span className="font-mono-tech text-xs text-muted">/owner</span>
       </div>
 
       <div className="max-w-md w-full mx-auto my-12">
-        <div className="bg-surface hairline p-8 md:p-10">
+        <div className="bg-surface border border-subtle p-8 md:p-10">
           <div className="flex items-center gap-3 mb-6">
-            <span className="p-2.5 border border-subtle text-accent">
+            <span className="p-2.5 border border-subtle text-accent bg-canvas-alt">
               {hasPassphrase ? (
                 <Lock className="w-4 h-4" />
               ) : (
                 <KeyRound className="w-4 h-4" />
               )}
             </span>
-            <span className="text-xs tracking-[0.14em] uppercase text-secondary">
+            <span className="font-mono-tech text-xs tracking-[0.14em] uppercase text-secondary">
               Owner Studio
             </span>
           </div>
 
           <h1 className="font-display text-3xl md:text-4xl text-primary leading-tight">
-            {hasPassphrase ? 'Unlock Workspace' : 'Create Local Access'}
+            {hasPassphrase ? 'Sign In' : 'Set New Password'}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-secondary">
             {hasPassphrase
-              ? `Enter your local passphrase to manage portfolio content for ${ownerEmail}.`
-              : `No hardcoded password is stored in this app. Create a local passphrase (min. 8 characters) to lock your owner dashboard on this device.`}
+              ? `Enter the owner password to manage portfolio content for ${ownerEmail}.`
+              : 'Create a new local password (at least 6 characters) to lock Owner Studio on this browser.'}
           </p>
 
-          <div className="mt-6 p-4 bg-canvas-alt hairline flex items-start gap-3">
+          <div className="mt-6 p-4 bg-canvas-alt border border-subtle flex items-start gap-3">
             <ShieldAlert className="w-4 h-4 text-accent mt-0.5 shrink-0" />
             <p className="text-xs leading-relaxed text-secondary">
-              <span className="text-primary font-medium">Browser-local mode:</span> Edits and your passphrase hash are stored only in this browser.
+              <span className="text-primary font-medium">Browser-local lock:</span> Stored as a salted hash in this browser without a backend server.
             </p>
           </div>
 
@@ -105,9 +86,9 @@ export function OwnerAuthScreen({
             <div>
               <label
                 htmlFor="owner-passphrase"
-                className="block text-xs text-secondary mb-2"
+                className="block text-xs font-medium text-secondary mb-2"
               >
-                {hasPassphrase ? 'Workspace Passphrase' : 'New Passphrase'}
+                {hasPassphrase ? 'Password' : 'New Password'}
               </label>
               <input
                 id="owner-passphrase"
@@ -115,9 +96,9 @@ export function OwnerAuthScreen({
                 autoComplete={hasPassphrase ? 'current-password' : 'new-password'}
                 value={passphrase}
                 onChange={(e) => setPassphrase(e.target.value)}
-                placeholder="At least 8 characters"
+                placeholder={hasPassphrase ? 'Enter password' : 'At least 6 characters'}
                 required
-                className="w-full bg-transparent border-b border-strong focus:border-accent py-3 text-sm text-primary placeholder:opacity-45 focus:outline-none transition-colors"
+                className="w-full bg-transparent border-b border-strong focus:border-accent py-3 text-sm text-primary placeholder:text-muted focus:outline-none transition-colors"
               />
             </div>
 
@@ -125,9 +106,9 @@ export function OwnerAuthScreen({
               <div>
                 <label
                   htmlFor="owner-passphrase-confirm"
-                  className="block text-xs text-secondary mb-2"
+                  className="block text-xs font-medium text-secondary mb-2"
                 >
-                  Confirm Passphrase
+                  Confirm Password
                 </label>
                 <input
                   id="owner-passphrase-confirm"
@@ -135,9 +116,9 @@ export function OwnerAuthScreen({
                   autoComplete="new-password"
                   value={confirm}
                   onChange={(e) => setConfirm(e.target.value)}
-                  placeholder="Re-enter passphrase"
+                  placeholder="Re-enter password"
                   required
-                  className="w-full bg-transparent border-b border-strong focus:border-accent py-3 text-sm text-primary placeholder:opacity-45 focus:outline-none transition-colors"
+                  className="w-full bg-transparent border-b border-strong focus:border-accent py-3 text-sm text-primary placeholder:text-muted focus:outline-none transition-colors"
                 />
               </div>
             )}
@@ -153,13 +134,13 @@ export function OwnerAuthScreen({
                 ? 'Verifying...'
                 : hasPassphrase
                   ? 'Unlock Owner Studio'
-                  : 'Create Passphrase & Enter'}
+                  : 'Save Password & Enter'}
             </button>
           </form>
 
           {hasPassphrase && (
             <div className="mt-6 pt-6 hairline-t flex items-center justify-between text-xs text-secondary">
-              <span>Forgot local passphrase?</span>
+              <span>Want to change password?</span>
               <button
                 type="button"
                 onClick={() => setShowResetConfirm(true)}
@@ -172,14 +153,14 @@ export function OwnerAuthScreen({
         </div>
       </div>
 
-      <p className="text-center text-xs text-secondary">
+      <p className="text-center text-xs text-muted">
         Authorized owner profile: {ownerEmail}
       </p>
 
       <ConfirmDialog
         open={showResetConfirm}
-        title="Reset Local Passphrase?"
-        message="This removes only the local lock on this browser so you can set a new passphrase. Your saved portfolio content and messages will remain intact."
+        title="Reset Local Password?"
+        message="This clears only the password lock in this browser so you can set a new one. Your saved portfolio content and messages will remain intact."
         confirmLabel="Reset Lock"
         destructive
         onCancel={() => setShowResetConfirm(false)}

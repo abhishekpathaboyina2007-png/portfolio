@@ -1,13 +1,11 @@
-export type ColorMode = 'dark' | 'light';
+export type ColorMode = 'light';
 
 export type ThemePresetId =
-  | 'vermilion'
-  | 'emerald'
   | 'cobalt'
+  | 'charcoal'
+  | 'forest'
+  | 'burgundy'
   | 'amber'
-  | 'crimson'
-  | 'violet'
-  | 'silver'
   | 'teal';
 
 export interface ProfileData {
@@ -44,6 +42,7 @@ export type SkillCategory =
   | 'Programming Languages'
   | 'Artificial Intelligence'
   | 'Web Development'
+  | 'Tools & Cloud'
   | 'Creative Development'
   | '3D & Visual Design'
   | 'Other Interests';
@@ -52,6 +51,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   'Artificial Intelligence',
   'Programming Languages',
   'Web Development',
+  'Tools & Cloud',
   'Creative Development',
   '3D & Visual Design',
   'Other Interests',

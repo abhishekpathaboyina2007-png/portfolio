@@ -46,14 +46,14 @@ export function CustomCursor() {
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[90] hidden lg:block rounded-full border mix-blend-difference"
+      className="pointer-events-none fixed left-0 top-0 z-[90] hidden lg:block rounded-full border"
       animate={{
-        x: pos.x - (hovering ? 22 : 10),
-        y: pos.y - (hovering ? 22 : 10),
-        width: hovering ? 44 : 20,
-        height: hovering ? 44 : 20,
-        borderColor: hovering ? '#FF421A' : 'rgba(255,255,255,0.65)',
-        backgroundColor: hovering ? 'rgba(255,66,26,0.12)' : 'transparent',
+        x: pos.x - (hovering ? 20 : 9),
+        y: pos.y - (hovering ? 20 : 9),
+        width: hovering ? 40 : 18,
+        height: hovering ? 40 : 18,
+        borderColor: hovering ? 'var(--accent)' : 'rgba(17,19,24,0.28)',
+        backgroundColor: hovering ? 'var(--accent-soft)' : 'transparent',
       }}
       transition={{
         type: 'spring',

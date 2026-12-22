@@ -9,9 +9,7 @@ import {
   LogOut,
   Mail,
   Menu,
-  Moon,
   Settings,
-  Sun,
   User,
   FileText,
   X,
@@ -94,7 +92,6 @@ export function OwnerDashboard(props: OwnerDashboardProps) {
   );
 
   const unreadCount = props.data.messages.filter((m) => !m.read).length;
-  const colorMode = props.data.settings.colorMode || 'dark';
 
   useEffect(() => {
     if (!toast) return;
@@ -106,15 +103,6 @@ export function OwnerDashboard(props: OwnerDashboardProps) {
     setToast({ msg, tone });
   };
 
-  const toggleColorMode = () => {
-    const nextMode = colorMode === 'dark' ? 'light' : 'dark';
-    props.onUpdateSettings({
-      ...props.data.settings,
-      colorMode: nextMode,
-    });
-    notify(`Switched to ${nextMode === 'dark' ? 'Dark Mode' : 'White Mode'}.`);
-  };
-
   const selectTab = (tab: DashboardTab) => {
     setActiveTab(tab);
     setMobileMenuOpen(false);
@@ -124,28 +112,13 @@ export function OwnerDashboard(props: OwnerDashboardProps) {
   const renderNavContent = () => (
     <div className="flex flex-col h-full justify-between">
       <div>
-        <div className="px-6 py-7 hairline-b flex items-start justify-between gap-2">
-          <div>
-            <p className="font-display text-2xl text-primary">
-              Abhishek<span className="text-accent">.</span>
-            </p>
-            <p className="text-[11px] tracking-[0.14em] uppercase text-secondary mt-1">
-              Owner Studio · Local
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={toggleColorMode}
-            aria-label={colorMode === 'dark' ? 'Switch to white mode' : 'Switch to dark mode'}
-            title={colorMode === 'dark' ? 'White Mode' : 'Dark Mode'}
-            className="p-2 border border-subtle text-secondary hover:text-accent hover:border-accent transition-colors cursor-pointer"
-          >
-            {colorMode === 'dark' ? (
-              <Sun className="w-3.5 h-3.5" />
-            ) : (
-              <Moon className="w-3.5 h-3.5" />
-            )}
-          </button>
+        <div className="px-6 py-7 hairline-b">
+          <p className="font-display text-2xl text-primary">
+            Abhishek<span className="text-accent">.</span>
+          </p>
+          <p className="font-mono-tech text-[11px] tracking-[0.12em] uppercase text-muted mt-1">
+            Owner Studio
+          </p>
         </div>
 
         <nav className="py-5 px-3 space-y-0.5" aria-label="Dashboard navigation">
@@ -218,34 +191,20 @@ export function OwnerDashboard(props: OwnerDashboardProps) {
         <span className="font-display text-xl text-primary">
           Abhishek<span className="text-accent">.</span>
         </span>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleColorMode}
-            aria-label="Toggle color mode"
-            className="p-2 border border-subtle text-secondary hover:text-accent"
-          >
-            {colorMode === 'dark' ? (
-              <Sun className="w-4 h-4" />
-            ) : (
-              <Moon className="w-4 h-4" />
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((p) => !p)}
-            aria-label="Toggle dashboard navigation"
-            className="p-2 text-primary hover:text-accent"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((p) => !p)}
+          aria-label="Toggle dashboard navigation"
+          className="p-2 text-primary hover:text-accent"
+        >
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
       </div>
 
       {/* Mobile Sidebar Drawer */}
       {mobileMenuOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-30 bg-black/70 pt-16"
+          className="lg:hidden fixed inset-0 z-30 bg-black/40 pt-16"
           onClick={() => setMobileMenuOpen(false)}
         >
           <div

@@ -46,14 +46,6 @@ interface OwnerPageProps {
 
 export function OwnerPage(props: OwnerPageProps) {
   const auth = useOwnerAuth(props.data.profile.email);
-  const colorMode = props.data.settings.colorMode || 'dark';
-
-  const handleToggleMode = () => {
-    props.onUpdateSettings({
-      ...props.data.settings,
-      colorMode: colorMode === 'dark' ? 'light' : 'dark',
-    });
-  };
 
   if (!auth.isUnlocked) {
     return (
@@ -62,8 +54,6 @@ export function OwnerPage(props: OwnerPageProps) {
         hasPassphrase={auth.hasPassphrase}
         authError={auth.authError}
         isSubmitting={auth.isSubmitting}
-        colorMode={colorMode}
-        onToggleColorMode={handleToggleMode}
         onSetup={auth.setupPassphrase}
         onUnlock={auth.unlock}
         onResetLock={auth.resetLocalLock}

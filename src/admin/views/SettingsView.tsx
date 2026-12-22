@@ -1,16 +1,13 @@
 import { ChangeEvent, FormEvent, useEffect, useState } from 'react';
 import {
-  Check,
   Download,
   FileCode2,
   KeyRound,
-  Moon,
   Play,
   RotateCcw,
-  Sun,
   Upload,
 } from 'lucide-react';
-import { ColorMode, PortfolioData, SiteSettings, ThemePresetId } from '../../types/portfolio';
+import { PortfolioData, SiteSettings, ThemePresetId } from '../../types/portfolio';
 import { SaveResult } from '../../hooks/usePortfolioStore';
 import { exportPortfolioJson } from '../../utils/storage';
 import { THEME_PRESETS } from '../../utils/themes';
@@ -41,27 +38,15 @@ export function SettingsView({
     setForm(data.settings);
   }, [data.settings]);
 
-  const activeMode: ColorMode = form.colorMode || 'dark';
-  const activePreset: ThemePresetId = form.themePreset || 'vermilion';
-
-  const applyInstantMode = (mode: ColorMode) => {
-    const preset = THEME_PRESETS.find((t) => t.id === activePreset) ?? THEME_PRESETS[0];
-    const next: SiteSettings = {
-      ...form,
-      colorMode: mode,
-      accentColor: mode === 'light' ? preset.light.accent : preset.dark.accent,
-    };
-    setForm(next);
-    onSaveSettings(next);
-    onNotify(`Applied ${mode === 'dark' ? 'Dark Mode' : 'White Mode'}.`);
-  };
+  const activePreset: ThemePresetId = form.themePreset || 'cobalt';
 
   const applyInstantTheme = (presetId: ThemePresetId) => {
     const preset = THEME_PRESETS.find((t) => t.id === presetId) ?? THEME_PRESETS[0];
     const next: SiteSettings = {
       ...form,
+      colorMode: 'light',
       themePreset: presetId,
-      accentColor: activeMode === 'light' ? preset.light.accent : preset.dark.accent,
+      accentColor: preset.tokens.accent,
     };
     setForm(next);
     onSaveSettings(next);
@@ -123,69 +108,19 @@ export function SettingsView({
         </button>
       </div>
 
-      {/* Color Mode Selector */}
+      {/* Curated White-Mode Professional Theme Gallery */}
       <div className="space-y-5">
         <div>
-          <h2 className="font-display text-2xl text-primary">Color Mode</h2>
+          <h2 className="font-display text-2xl text-primary">Professional Light Themes</h2>
           <p className="text-xs text-secondary mt-1">
-            Switch instantly between Dark Mode and White Mode across the portfolio and dashboard.
+            Six restrained white-mode palettes designed for clarity and readability. Click any preset to apply immediately.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
-          <button
-            type="button"
-            onClick={() => applyInstantMode('dark')}
-            className={`p-5 text-left border transition-colors flex items-center justify-between cursor-pointer ${
-              activeMode === 'dark'
-                ? 'border-accent bg-surface'
-                : 'border-subtle bg-canvas-alt hover:border-strong'
-            }`}
-          >
-            <div className="flex items-center gap-3">
-              <Moon className="w-4 h-4 text-accent" />
-              <div>
-                <p className="text-sm font-medium text-primary">Dark Mode</p>
-                <p className="text-xs text-secondary">Deep obsidian editorial look</p>
-              </div>
-            </div>
-            {activeMode === 'dark' && <Check className="w-4 h-4 text-accent" />}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => applyInstantMode('light')}
-            className={`p-5 text-left border transition-colors flex items-center justify-between cursor-pointer ${
-              activeMode === 'light'
-                ? 'border-accent bg-surface'
-                : 'border-subtle bg-canvas-alt hover:border-strong'
-            }`}
-          >
-            <div className="flex items-center gap-3">
-              <Sun className="w-4 h-4 text-accent" />
-              <div>
-                <p className="text-sm font-medium text-primary">White Mode</p>
-                <p className="text-xs text-secondary">Crisp museum paper look</p>
-              </div>
-            </div>
-            {activeMode === 'light' && <Check className="w-4 h-4 text-accent" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Curated Theme Palette Gallery (8 Themes) */}
-      <div className="space-y-5 pt-8 hairline-t">
-        <div>
-          <h2 className="font-display text-2xl text-primary">Editorial Theme Gallery</h2>
-          <p className="text-xs text-secondary mt-1">
-            Click any theme to preview and save it instantly across both dark and white modes.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {THEME_PRESETS.map((preset) => {
             const selected = activePreset === preset.id;
-            const preview = activeMode === 'light' ? preset.light : preset.dark;
+            const preview = preset.tokens;
             return (
               <button
                 key={preset.id}

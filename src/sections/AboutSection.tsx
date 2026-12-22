@@ -13,11 +13,13 @@ export function AboutSection({ about, profile }: AboutSectionProps) {
     <section id="about" className="py-24 md:py-36 hairline-t bg-canvas">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <Reveal>
-          <div className="flex items-center justify-between gap-4 mb-10 md:mb-14">
-            <span className="font-mono-tech text-xs tracking-[0.14em] text-accent">
+          <div className="flex items-center justify-between gap-4 mb-10 md:mb-14 pb-5 hairline-b">
+            <span className="font-mono-tech text-xs tracking-[0.14em] uppercase text-accent">
               02 — About
             </span>
-            <span className="text-xs text-secondary">{profile.fullName}</span>
+            <span className="text-xs font-medium text-secondary">
+              {profile.fullName}
+            </span>
           </div>
         </Reveal>
 
@@ -25,7 +27,7 @@ export function AboutSection({ about, profile }: AboutSectionProps) {
           <div className="lg:col-span-7 flex flex-col justify-between">
             <Reveal>
               <h2
-                className="font-display text-[clamp(2.25rem,5vw,4.5rem)] leading-[0.98] tracking-[-0.02em] text-primary"
+                className="font-display text-[clamp(2.4rem,5.2vw,4.6rem)] leading-[1.02] tracking-[-0.02em] text-primary"
                 style={{ textWrap: 'balance' }}
               >
                 {about.heading}
@@ -33,7 +35,7 @@ export function AboutSection({ about, profile }: AboutSectionProps) {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <p className="mt-10 text-xl md:text-2xl leading-[1.48] text-primary max-w-[46ch]">
+              <p className="mt-10 text-xl md:text-2xl font-medium leading-[1.48] text-primary max-w-[46ch]">
                 {about.lead}
               </p>
             </Reveal>
@@ -48,8 +50,8 @@ export function AboutSection({ about, profile }: AboutSectionProps) {
 
             {about.philosophy && (
               <Reveal delay={0.22}>
-                <blockquote className="mt-12 py-8 hairline-t hairline-b">
-                  <p className="font-display italic text-xl md:text-2xl leading-relaxed text-primary max-w-[44ch]">
+                <blockquote className="mt-12 pl-6 md:pl-8 border-l-2 border-accent">
+                  <p className="font-display italic text-2xl md:text-3xl leading-snug text-primary">
                     “{about.philosophy}”
                   </p>
                 </blockquote>
@@ -59,19 +61,19 @@ export function AboutSection({ about, profile }: AboutSectionProps) {
 
           <div className="lg:col-span-5 flex flex-col justify-between gap-10">
             <Reveal delay={0.12} className="w-full">
-              <div className="aspect-[4/3] w-full bg-surface hairline overflow-hidden">
+              <div className="aspect-[4/3] w-full bg-canvas-alt border border-subtle overflow-hidden">
                 <EditorialImage
                   src={EDITORIAL_ASSETS.aboutForm}
-                  alt="Abstract brushed black anodized metal and volcanic basalt architectural study"
-                  fallbackLabel="Craft"
+                  alt="Minimalist white architectural planes with soft natural daylight shadows"
+                  fallbackLabel="Perspective"
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]"
                 />
               </div>
             </Reveal>
 
             <Reveal delay={0.2}>
-              <div>
-                <h3 className="text-xs tracking-[0.12em] text-secondary mb-5">
+              <div className="pt-2">
+                <h3 className="font-mono-tech text-xs uppercase tracking-[0.14em] text-accent mb-5">
                   Core Interests &amp; Focus
                 </h3>
                 <ul className="divide-subtle hairline-t hairline-b">
@@ -81,7 +83,7 @@ export function AboutSection({ about, profile }: AboutSectionProps) {
                       className="flex items-center justify-between gap-4 py-3.5 text-sm md:text-[15px] text-primary"
                     >
                       <span>{interest}</span>
-                      <span className="font-mono-tech text-[11px] text-secondary">
+                      <span className="font-mono-tech text-[11px] text-muted tabular-nums">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                     </li>
@@ -93,21 +95,21 @@ export function AboutSection({ about, profile }: AboutSectionProps) {
         </div>
       </div>
 
-      {/* Subtle Editorial Marquee Divider */}
-      <div className="mt-24 md:mt-32 hairline-t hairline-b py-5 overflow-hidden bg-canvas-alt">
-        <div className="animate-marquee flex items-center gap-12 text-xs md:text-sm tracking-[0.2em] uppercase text-secondary">
+      {/* Subtle Typographic Ticker Divider */}
+      <div className="mt-24 md:mt-32 py-5 overflow-hidden hairline-t hairline-b bg-canvas-alt">
+        <div className="animate-marquee flex items-center gap-12 font-display italic text-xl md:text-2xl tracking-tight text-secondary">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center gap-12 pr-12">
               <span>Artificial Intelligence</span>
-              <span className="text-accent" aria-hidden="true">·</span>
+              <span className="text-accent not-italic" aria-hidden="true">·</span>
               <span>Creative Development</span>
-              <span className="text-accent" aria-hidden="true">·</span>
+              <span className="text-accent not-italic" aria-hidden="true">·</span>
               <span>Software Engineering</span>
-              <span className="text-accent" aria-hidden="true">·</span>
+              <span className="text-accent not-italic" aria-hidden="true">·</span>
               <span>Interactive Design</span>
-              <span className="text-accent" aria-hidden="true">·</span>
+              <span className="text-accent not-italic" aria-hidden="true">·</span>
               <span>Visual Exploration</span>
-              <span className="text-accent" aria-hidden="true">·</span>
+              <span className="text-accent not-italic" aria-hidden="true">·</span>
             </div>
           ))}
         </div>

@@ -37,14 +37,6 @@ export default function App() {
     setShowIntro(true);
   }, [navigate]);
 
-  const handleToggleColorMode = useCallback(() => {
-    const nextMode = (store.data.settings.colorMode || 'dark') === 'dark' ? 'light' : 'dark';
-    store.updateSettings({
-      ...store.data.settings,
-      colorMode: nextMode,
-    });
-  }, [store]);
-
   if (route === '/owner') {
     return (
       <OwnerPage
@@ -79,8 +71,6 @@ export default function App() {
       onIntroComplete={handleIntroComplete}
       onReplayIntro={handleReplayIntro}
       onOpenOwner={() => navigate('/owner')}
-      onToggleColorMode={handleToggleColorMode}
-      colorMode={store.data.settings.colorMode || 'dark'}
       onSubmitMessage={store.addMessage}
     />
   );
